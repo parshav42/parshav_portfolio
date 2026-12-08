@@ -10,17 +10,7 @@ const sendEmail = async (templateParams) => {
   return true
 }
 
-export const handleDownloadResume = async () => {
-  try {
-    await sendEmail({
-      to_email: 'parshavkhoche16@gmail.com',
-      subject: 'Resume Downloaded!',
-      message: 'Someone just downloaded your resume.',
-    })
-  } catch {
-    // The download should still work when EmailJS is unavailable.
-  }
-
+export const handleDownloadResume = () => {
   const link = document.createElement('a')
   link.href = '/Parshav_Khoche_Resume_.pdf'
   link.download = 'Parshav_Khoche_Resume.pdf'

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { cgpa, internshipPeriod } from '../../data/profile'
 
 export default function JourneyPlaceholder({ onOpenEmbed }) {
   const shouldReduceMotion = useReducedMotion()
@@ -7,7 +8,7 @@ export default function JourneyPlaceholder({ onOpenEmbed }) {
     ['2026', 'Machine Learning Engineer Intern', 'A3 Services, Pune', 'Contributed to Ayushman Cowfit Pro, built data pipelines in Python/Pandas, and trained ML models.', ['Built data preprocessing and feature engineering pipelines in Python and Pandas.', 'Trained and evaluated ML models.', 'Contributed to Ayushman Cowfit Pro, live on the Google Play Store.']],
     ['2026', 'OpenCV Bootcamp and AI/Data Science Programs', 'OpenCV University · SmartInternz', 'Expanded practical computer vision and applied data science foundations.', ['Covered OpenCV fundamentals, image processing, object detection, and video analysis.', 'Explored real-time vision systems.', 'Practiced data preprocessing, visualization, and predictive modeling in Python.']],
     ['2026', 'Sugarcane Disease Detection and Customer Churn Predictor', 'Selected projects', 'Built a computer vision classifier reaching 85% accuracy and a customer churn prediction model.', ['Built a computer vision classifier achieving 85% accuracy on 10,000+ images.', 'Built a Scikit-learn classification model for churn prediction.', 'Deployed the churn predictor as a Streamlit app.']],
-    ['2026', 'B.Tech in Computer Science', 'D.Y. Patil Agriculture and Technical University', 'Graduated with a CGPA of 9.2/10.', ['Built a foundation in Computer Science, Machine Learning, and Artificial Intelligence.', 'CGPA: 9.2/10.']],
+    ['2026', 'B.Tech in Computer Science', 'D.Y. Patil Agriculture and Technical University', `Graduated with a CGPA of ${cgpa}.`, ['Built a foundation in Computer Science, Machine Learning, and Artificial Intelligence.', `CGPA: ${cgpa}.`]],
   ]
   const [expandedIndex, setExpandedIndex] = useState(null)
 
@@ -47,11 +48,12 @@ export default function JourneyPlaceholder({ onOpenEmbed }) {
                   }
                 }}
               >
-                <span className={`journey-state journey-state-${index === 0 ? 'current' : index === 2 ? 'project' : 'completed'}`}>
-                  {index === 0 ? 'Current' : index === 2 ? 'Project' : 'Completed'}
+                <span className={`journey-state journey-state-${index === 2 ? 'project' : 'completed'}`}>
+                  {index === 2 ? 'Project' : 'Completed'}
                 </span>
                 <h3>{title}</h3>
                 <p className="journey-place">{place}</p>
+                {index === 0 && <p className="mt-2 text-xs font-medium text-ink-soft">{internshipPeriod}</p>}
                 <p className="journey-description">{description}</p>
                 {index === 0 && (
                   <div className="journey-projects" onClick={(event) => event.stopPropagation()}>

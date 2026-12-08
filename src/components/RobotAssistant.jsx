@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { MessageCircle, Send, Sparkles, X } from 'lucide-react'
+import { cgpa, internshipPeriod } from '../data/profile'
 import TicTacToe from './TicTacToe'
 
 const responses = {
-  summary: 'Parshav is an ML Engineer with hands-on experience across the full ML lifecycle and contributed to Ayushman Cowfit Pro, live on the Google Play Store. His CGPA is 9.2/10.',
-  resume: 'Parshav is an ML Engineer with hands-on experience across the full ML lifecycle and contributed to Ayushman Cowfit Pro, live on the Google Play Store. His CGPA is 9.2/10.',
+  summary: `Parshav is an ML Engineer with hands-on experience across the full ML lifecycle and contributed to Ayushman Cowfit Pro, live on the Google Play Store. His CGPA is ${cgpa}.`,
+  resume: `Parshav is an ML Engineer with hands-on experience across the full ML lifecycle and contributed to Ayushman Cowfit Pro, live on the Google Play Store. His CGPA is ${cgpa}.`,
   email: <>You can email Parshav at <a href="mailto:parshavkhoche16@gmail.com">parshavkhoche16@gmail.com</a></>,
   linkedin: 'Connect with Parshav on LinkedIn: https://www.linkedin.com/in/parshav-khoche/',
   leetcode: <>Check out Parshav's LeetCode profile: <a href="https://leetcode.com/u/Parshavkhoche/" target="_blank" rel="noreferrer">leetcode.com/u/Parshavkhoche/</a></>,
   skills: 'Parshav works with Python, PyTorch, Scikit-learn, FastAPI, Docker, and Streamlit.',
-  experience: 'Parshav was an ML Engineer Intern at A3 Services, Pune from Aug 2025 to Jul 2026. He built Python/Pandas data pipelines, trained and evaluated ML models, and owned the end-to-end ML lifecycle.',
-  interview: <>InterviewAI uses your résumé and target role for mock interviews. Try a question or review sample feedback in <a href="#projects">Selected work</a>.</>,
+  experience: `Parshav was an ML Engineer Intern at A3 Services, Pune (${internshipPeriod}). He built Python/Pandas data pipelines, trained and evaluated ML models, and owned the end-to-end ML lifecycle.`,
+  interview: <>InterviewAI uses your résumé and target role for mock interviews. See the app in <a href="#projects">Selected work</a>.</>,
   projects: 'Parshav’s latest build is InterviewAI. He also built a Sugarcane Disease Detection computer vision classifier using PyTorch and Scikit-learn, reaching 85% accuracy on 10,000+ images. He also built a Scikit-learn Customer Churn Predictor on 2,000+ records and deployed it as a Streamlit app.',
   sugarcane: 'The Sugarcane Disease Detection System is a PyTorch and Scikit-learn computer vision classifier with 85% accuracy on 10,000+ images. It is deployed on Render with an HTML/CSS/JS frontend.',
   churn: 'The Customer Churn Predictor uses a Scikit-learn model trained on 2,000+ records and is deployed as a Streamlit app.',
-  education: 'Parshav holds a B.Tech in Computer Science from D.Y. Patil Agriculture and Technical University, completed in 2026, with a CGPA of 9.2/10.',
+  education: `Parshav holds a B.Tech in Computer Science from D.Y. Patil Agriculture and Technical University, completed in 2026, with a CGPA of ${cgpa}.`,
   certifications: 'Parshav completed the OpenCV Bootcamp from OpenCV University, plus the AI Program and Applied Data Science program from SmartInternz.',
   achievements: 'Parshav has built 30+ personal ML models and led a college project team from concept to completion.',
   background: 'Parshav is an ML Engineer with experience in production applications, computer vision, predictive modeling, and the full ML lifecycle.',
@@ -36,7 +37,7 @@ const getResponse = (message) => {
   const keywordAliases = [
     ['email', 'email'], ['mail', 'email'], ['linkedin', 'linkedin'], ['leetcode', 'leetcode'],
     ['skill', 'skills'], ['technology', 'tools'], ['tech stack', 'tools'], ['tools', 'tools'],
-    ['experience', 'experience'], ['intern', 'experience'], ['education', 'education'], ['degree', 'education'],
+    ['experience', 'experience'], ['intern', 'experience'], ['education', 'education'], ['degree', 'education'], ['cgpa', 'education'],
     ['interview', 'interview'], ['project', 'projects'], ['sugarcane', 'sugarcane'], ['churn', 'churn'],
     ['certification', 'certifications'], ['bootcamp', 'certifications'], ['achievement', 'achievements'],
     ['summary', 'summary'], ['background', 'background'], ['ayushman', 'experience'], ['github', 'github'],

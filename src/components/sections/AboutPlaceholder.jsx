@@ -1,5 +1,6 @@
 import { ArrowDownToLine, BadgeCheck } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { cgpa } from '../../data/profile'
 import { handleDownloadResume } from '../../utils/emailActions'
 
 export default function AboutPlaceholder() {
@@ -31,7 +32,7 @@ export default function AboutPlaceholder() {
             <p>I contributed to Ayushman Cowfit Pro, a live production application on the Google Play Store. I have built end-to-end projects including a computer vision crop disease detection system with 85% accuracy on 10,000+ images and a customer churn prediction model.</p>
             <div className="about-credential mt-7">
               <BadgeCheck size={22} aria-hidden="true" />
-              <span>B.Tech in Computer Science <strong>CGPA 9.2/10</strong></span>
+              <span>B.Tech in Computer Science <strong>CGPA {cgpa}</strong></span>
             </div>
           </div>
         </div>

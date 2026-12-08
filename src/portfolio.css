@@ -431,8 +431,7 @@
   color: #b2e1c3;
 }
 
-.agent-output p,
-.interview-preview-body > div {
+.agent-output p {
   animation: preview-enter 240ms ease-out both;
 }
 
@@ -541,7 +540,8 @@
 }
 
 .interview-preview {
-  width: min(100%, 342px);
+  display: block;
+  width: min(100%, 530px);
   min-width: 0;
   overflow: hidden;
   border: 1px solid #cbdccd;
@@ -550,112 +550,34 @@
   box-shadow: 0 17px 35px -15px #224d3966;
 }
 
-.interview-preview-header {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 14px;
-  border-bottom: 1px solid #e1e7dc;
-}
-
-.interview-preview-icon,
-.interview-preview-mode {
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  color: var(--portfolio-accent);
-}
-
-.interview-preview-icon {
-  width: 33px;
-  height: 33px;
-  background: #e2efe3;
-}
-
-.interview-preview-mode {
-  width: 27px;
-  height: 27px;
-  border: 1px solid #dfe7d9;
-  background: #f5f8ef;
-}
-
-.interview-preview-header p {
-  font-size: 0.81rem;
-  font-weight: 700;
-}
-
-.interview-preview-header div > span {
+.interview-preview img {
   display: block;
-  margin-top: 1px;
-  color: var(--color-ink-muted);
-  font-size: 0.67rem;
+  width: 100%;
+  height: auto;
 }
 
-.interview-waveform {
+.interview-preview-footer {
   display: flex;
-  height: 71px;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(3px, 0.45vw, 6px);
-  margin: 12px 14px 0;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #eaf2e5;
-}
-
-.interview-waveform span {
-  width: 3px;
-  height: var(--bar-height);
-  border-radius: 100px;
-  background: #448367;
-}
-
-.featured-project:hover .interview-waveform span,
-.featured-project:focus-within .interview-waveform span {
-  animation: interview-wave 630ms ease-in-out var(--bar-delay) 2 alternate;
-}
-
-.interview-preview-body {
-  min-height: 82px;
-  padding: 11px 14px;
-}
-
-.interview-preview-label {
-  color: var(--portfolio-accent-dark);
-  font: 650 0.62rem var(--portfolio-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.interview-preview-text {
-  margin-top: 5px;
-  color: var(--color-ink);
-  font-size: 0.79rem;
-  font-weight: 580;
-  line-height: 1.45;
-}
-
-.interview-preview-options {
-  display: flex;
-  gap: 5px;
-  padding: 6px 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 12px;
   border-top: 1px solid #e1e7dc;
-}
-
-.interview-preview-options button {
-  min-height: 34px;
-  padding: 4px 9px;
-  border-radius: 6px;
   color: var(--color-ink-soft);
-  font-size: 0.71rem;
-  font-weight: 650;
-  cursor: pointer;
+  font-size: 0.76rem;
 }
 
-.interview-preview-options button:is(:hover, [aria-pressed='true']) {
-  background: var(--color-saffron-soft);
+.interview-preview-footer span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--portfolio-accent-dark);
+  font-weight: 650;
+}
+
+.interview-preview:hover .interview-preview-footer span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .portfolio-site .portfolio-section {
@@ -851,8 +773,24 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes interview-wave {
-  to { transform: scaleY(0.45); opacity: 0.62; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .travel-gallery .travel-photo {
+    transform: rotate(-1.25deg);
+    transition: transform 260ms ease, box-shadow 260ms ease;
+  }
+
+  .travel-gallery li:nth-child(even) .travel-photo {
+    transform: rotate(1.25deg);
+  }
+
+  .travel-gallery li:is(:hover, :focus-within) {
+    z-index: 1;
+  }
+
+  .travel-gallery li:is(:hover, :focus-within) .travel-photo {
+    transform: translateY(-6px) rotate(0deg);
+    box-shadow: 0 16px 34px #07100ab8;
+  }
 }
 
 @media (max-width: 800px) {
@@ -1012,9 +950,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .agent-step[aria-pressed='true'] .agent-step-icon,
-  .agent-output p,
-  .interview-preview-body > div,
-  .featured-project:is(:hover, :focus-within) .interview-waveform span {
+  .agent-output p {
     animation: none;
   }
 

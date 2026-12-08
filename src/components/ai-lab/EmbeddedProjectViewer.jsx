@@ -82,7 +82,8 @@ export default function EmbeddedProjectViewer({ project, onClose }) {
                   src={project.embedUrl}
                   title={project.name}
                   className="w-full h-full border-0"
-                  allow="camera; microphone; fullscreen; clipboard-read; clipboard-write"
+                  sandbox="allow-forms allow-scripts allow-same-origin"
+                  referrerPolicy="no-referrer"
                   loading="lazy"
                   onError={() => setHasLoadError(true)}
                 />

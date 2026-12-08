@@ -117,7 +117,6 @@
     @apply sr-only pt-5 text-xs font-bold uppercase tracking-[0.12em] text-saffron-deep sm:not-sr-only;
   }
 
-  .journey-item:first-child .journey-year::after { content: 'Current'; @apply mt-2 block text-[9px] text-saffron; }
 
   .journey-dot {
     @apply relative z-10 mt-5 h-3 w-3 rounded-full border-2 border-canvas bg-saffron shadow-cta sm:col-auto;
@@ -128,7 +127,6 @@
   }
 
   .journey-state { @apply mb-3 inline-flex text-[9px] font-bold uppercase tracking-[0.14em]; }
-  .journey-state-current { @apply text-saffron; }
   .journey-state-completed { @apply text-stone-600; }
   .journey-state-project { @apply rounded bg-saffron px-2 py-1 text-white; }
 

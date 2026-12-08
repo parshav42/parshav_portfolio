@@ -34,15 +34,12 @@ export default function ContactPlaceholder() {
         email: formData.get('email'),
         message: formData.get('message'),
       }
-      console.log('Sending payload:', templateParams)
       await emailjs.send(serviceId, templateId, templateParams, { publicKey })
 
       form.reset()
       setStatus('Message Sent! I’ll get back to you soon.')
-    } catch (error) {
-      console.error('FAILED...', error)
-      const exactError = error.text || error.message || 'Unknown error'
-      setStatus(`Error: ${exactError}`)
+    } catch {
+      setStatus('Error: Your message could not be sent. Please try again or use the email link.')
     } finally {
       setIsSending(false)
     }
