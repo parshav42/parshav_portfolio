@@ -143,7 +143,7 @@ export default function Hero() {
             <img src="/parshav-avatar.webp" alt="" width="38" height="38" />
             <span>Machine learning &amp; AI</span>
           </p>
-          <h1 id="hero-name">Parshav S.<br /><span>Khoche</span></h1>
+          <h1 id="hero-name">Parshav<br /><span>Khoche</span></h1>
           <p className="hero-intro">I build retrieval-powered AI agents and machine learning systems for real-world workflows.</p>
           <div className="hero-actions">
             <a href="#projects" className="cta-button">
