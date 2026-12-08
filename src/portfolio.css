@@ -72,16 +72,13 @@
   text-transform: none;
 }
 
-.wordmark-monogram {
-  display: grid;
+.wordmark-avatar {
+  flex: none;
   width: 35px;
   height: 35px;
-  place-items: center;
   border-radius: 9px;
-  background: #18342a;
-  color: #fff;
-  font: 700 0.76rem var(--portfolio-mono);
-  letter-spacing: -0.05em;
+  object-fit: cover;
+  object-position: center 36%;
 }
 
 .site-nav-links {
