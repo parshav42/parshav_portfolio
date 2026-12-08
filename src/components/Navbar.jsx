@@ -7,6 +7,7 @@ const navItems = [
   { label: 'Work', href: '#projects' },
   { label: 'Experience', href: '#journey' },
   { label: 'About', href: '#about' },
+  { label: 'Travel', href: '#travel' },
 ]
 
 const contactItem = { label: 'Contact', href: '#contact' }

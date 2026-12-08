@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowDownToLine, Braces, Check, Database, GitBranch, MessageSquareText, ScanText } from 'lucide-react'
+import { ArrowDown, ArrowDownToLine, Braces, Check, Database, FileCode2, GitBranch, MessageSquareText, ScanText } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { handleDownloadResume } from '../utils/emailActions'
 
@@ -24,9 +24,77 @@ const workflow = [
   },
 ]
 
+const workspaceTabs = [
+  { id: 'interview', label: 'interview.py', icon: FileCode2 },
+  { id: 'workflow', label: 'RAG workflow', icon: GitBranch },
+]
+
+function InterviewCode() {
+  return (
+    <div className="workspace-code" id="workspace-interview-panel" role="tabpanel" aria-labelledby="workspace-interview-tab" tabIndex={0}>
+      <pre><code>
+        <span className="code-comment"># InterviewAI, simplified</span>{'\n\n'}
+        <span className="code-keyword">def</span>{' '}
+        <span className="code-function">practice</span>{'(resume, role, answers):\n'}
+        {'    context = '}<span className="code-function">prepare</span>{'(resume, role)\n'}
+        {'    question = '}<span className="code-function">ask</span>{'(context, answers)\n'}
+        {'    feedback = '}<span className="code-function">review</span>{'(answers)\n\n'}
+        {'    '}<span className="code-keyword">return</span>{' question, feedback'}
+      </code></pre>
+      <a href="#projects" className="workspace-project-link">Explore InterviewAI <ArrowDown size={15} aria-hidden="true" /></a>
+    </div>
+  )
+}
+
 function AgentWorkflow() {
   const [activeStep, setActiveStep] = useState(0)
+
+  return (
+    <div className="agent-console-body" id="workspace-workflow-panel" role="tabpanel" aria-labelledby="workspace-workflow-tab">
+      <ol className="agent-steps" aria-label="Retrieval-augmented generation stages">
+        {workflow.map(({ name, detail, icon: Icon }, index) => (
+          <li key={name}>
+            <button
+              type="button"
+              className="agent-step"
+              aria-pressed={activeStep === index}
+              aria-controls="agent-workflow-output"
+              onClick={() => setActiveStep(index)}
+            >
+              <span className="agent-step-icon"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
+              <span className="agent-step-copy"><strong>{name}</strong><span>{detail}</span></span>
+              {activeStep === index && <Check className="agent-step-check" size={15} aria-hidden="true" />}
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div className="agent-output" id="agent-workflow-output" aria-live="polite">
+        <Braces size={16} aria-hidden="true" />
+        <p key={activeStep}>{workflow[activeStep].output}</p>
+      </div>
+    </div>
+  )
+}
+
+function Workspace() {
+  const [activeTab, setActiveTab] = useState(0)
   const shouldReduceMotion = useReducedMotion()
+
+  const handleTabKeyDown = (event) => {
+    const tabCount = workspaceTabs.length
+    const tabForKey = {
+      ArrowLeft: (activeTab - 1 + tabCount) % tabCount,
+      ArrowRight: (activeTab + 1) % tabCount,
+      Home: 0,
+      End: tabCount - 1,
+    }
+    const nextTab = tabForKey[event.key]
+    if (typeof nextTab !== 'number') return
+    event.preventDefault()
+    setActiveTab(nextTab)
+    event.currentTarget.querySelectorAll('[role="tab"]')[nextTab].focus()
+  }
 
   return (
     <motion.div
@@ -35,35 +103,25 @@ function AgentWorkflow() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.16, ease: 'easeOut' }}
     >
-      <div className="agent-console-header">
-        <div className="agent-console-title"><GitBranch size={17} aria-hidden="true" /> Agent workflow</div>
-        <span className="agent-console-label"><span aria-hidden="true" /> RAG PIPELINE</span>
+      <div className="workspace-tabs" role="tablist" aria-label="Engineering examples" onKeyDown={handleTabKeyDown}>
+        {workspaceTabs.map(({ id, label, icon: Icon }, index) => (
+          <button
+            key={id}
+            id={`workspace-${id}-tab`}
+            type="button"
+            role="tab"
+            aria-controls={`workspace-${id}-panel`}
+            aria-selected={activeTab === index}
+            tabIndex={activeTab === index ? 0 : -1}
+            onClick={() => setActiveTab(index)}
+          >
+            <Icon size={15} aria-hidden="true" />
+            {label}
+          </button>
+        ))}
       </div>
-
-      <div className="agent-console-body">
-        <ol className="agent-steps" aria-label="Retrieval-augmented generation stages">
-          {workflow.map(({ name, detail, icon: Icon }, index) => (
-            <li key={name}>
-              <button
-                type="button"
-                className="agent-step"
-                aria-pressed={activeStep === index}
-                aria-controls="agent-workflow-output"
-                onClick={() => setActiveStep(index)}
-              >
-                <span className="agent-step-icon"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
-                <span className="agent-step-copy"><strong>{name}</strong><span>{detail}</span></span>
-                <span className="agent-step-index" aria-hidden="true">{activeStep === index ? <Check size={15} /> : `0${index + 1}`}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-
-        <div className="agent-output" id="agent-workflow-output" aria-live="polite">
-          <Braces size={16} aria-hidden="true" />
-          <p key={activeStep}>{workflow[activeStep].output}</p>
-        </div>
-      </div>
+      <div hidden={activeTab !== 0}><InterviewCode /></div>
+      <div hidden={activeTab !== 1}><AgentWorkflow /></div>
     </motion.div>
   )
 }
@@ -96,7 +154,7 @@ export default function Hero() {
             </button>
           </div>
         </motion.div>
-        <AgentWorkflow />
+        <Workspace />
       </div>
     </section>
   )

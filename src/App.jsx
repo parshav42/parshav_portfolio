@@ -5,6 +5,7 @@ import AboutPlaceholder from './components/sections/AboutPlaceholder'
 import ContactPlaceholder from './components/sections/ContactPlaceholder'
 import FeaturedProject from './components/sections/FeaturedProject'
 import JourneyPlaceholder from './components/sections/JourneyPlaceholder'
+import Travel from './components/sections/Travel'
 import RobotAssistant from './components/RobotAssistant'
 import EmbeddedProjectViewer from './components/ai-lab/EmbeddedProjectViewer'
 
@@ -19,6 +20,7 @@ export default function App() {
         <FeaturedProject />
         <JourneyPlaceholder onOpenEmbed={setEmbeddedProject} />
         <AboutPlaceholder />
+        <Travel />
         <ContactPlaceholder />
       </main>
       <RobotAssistant />
