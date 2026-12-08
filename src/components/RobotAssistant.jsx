@@ -11,7 +11,8 @@ const responses = {
   leetcode: <>Check out Parshav's LeetCode profile: <a href="https://leetcode.com/u/Parshavkhoche/" target="_blank" rel="noreferrer">leetcode.com/u/Parshavkhoche/</a></>,
   skills: 'Parshav works with Python, PyTorch, Scikit-learn, FastAPI, Docker, and Streamlit.',
   experience: 'Parshav was an ML Engineer Intern at A3 Services, Pune from Aug 2025 to Jul 2026. He built Python/Pandas data pipelines, trained and evaluated ML models, and owned the end-to-end ML lifecycle.',
-  projects: 'Parshav built a Sugarcane Disease Detection computer vision classifier using PyTorch and Scikit-learn, reaching 85% accuracy on 10,000+ images. He also built a Scikit-learn Customer Churn Predictor on 2,000+ records and deployed it as a Streamlit app.',
+  interview: <>InterviewAI uses your résumé and target role for mock interviews. Try a question or review sample feedback in <a href="#projects">Selected work</a>.</>,
+  projects: 'Parshav’s latest build is InterviewAI. He also built a Sugarcane Disease Detection computer vision classifier using PyTorch and Scikit-learn, reaching 85% accuracy on 10,000+ images. He also built a Scikit-learn Customer Churn Predictor on 2,000+ records and deployed it as a Streamlit app.',
   sugarcane: 'The Sugarcane Disease Detection System is a PyTorch and Scikit-learn computer vision classifier with 85% accuracy on 10,000+ images. It is deployed on Render with an HTML/CSS/JS frontend.',
   churn: 'The Customer Churn Predictor uses a Scikit-learn model trained on 2,000+ records and is deployed as a Streamlit app.',
   education: 'Parshav holds a B.Tech in Computer Science from D.Y. Patil Agriculture and Technical University, completed in 2026, with a CGPA of 9.2/10.',
@@ -25,8 +26,7 @@ const responses = {
 const defaultResponse = "I don't have that specific detail, but you can reach Parshav directly at parshavkhoche16@gmail.com or connect on LinkedIn (https://www.linkedin.com/in/parshav-khoche/)."
 const linkedinUrl = 'https://www.linkedin.com/in/parshav-khoche/'
 
-// REPLACE THIS WITH THE ACTUAL LINKEDIN PROFILE PHOTO URL
-const linkedinPhotoUrl = '/parshav-linkedin.jpg'
+const linkedinPhotoUrl = '/parshav-avatar.webp'
 
 const getResponse = (message) => {
   const normalizedMessage = message.toLowerCase()
@@ -37,7 +37,7 @@ const getResponse = (message) => {
     ['email', 'email'], ['mail', 'email'], ['linkedin', 'linkedin'], ['leetcode', 'leetcode'],
     ['skill', 'skills'], ['technology', 'tools'], ['tech stack', 'tools'], ['tools', 'tools'],
     ['experience', 'experience'], ['intern', 'experience'], ['education', 'education'], ['degree', 'education'],
-    ['project', 'projects'], ['sugarcane', 'sugarcane'], ['churn', 'churn'],
+    ['interview', 'interview'], ['project', 'projects'], ['sugarcane', 'sugarcane'], ['churn', 'churn'],
     ['certification', 'certifications'], ['bootcamp', 'certifications'], ['achievement', 'achievements'],
     ['summary', 'summary'], ['background', 'background'], ['ayushman', 'experience'], ['github', 'github'],
   ]
@@ -57,7 +57,6 @@ function LinkedInCard() {
         src={linkedinPhotoUrl}
         alt="Parshav Khoche LinkedIn Profile"
         className="w-12 h-12 rounded-full object-cover"
-        onError={(event) => { event.currentTarget.src = 'https://ui-avatars.com/api/?name=Parshav+Khoche&background=F97316&color=fff' }}
       />
       <span>
         <strong>Connect with Parshav on LinkedIn</strong>

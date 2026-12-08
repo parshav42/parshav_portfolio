@@ -51,7 +51,7 @@ export default function ContactPlaceholder() {
   return (
     <section id="contact" className="portfolio-section contact-section" aria-labelledby="contact-title">
       <motion.div
-        className="mx-auto max-w-6xl px-6 sm:px-10"
+        className="portfolio-container"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -60,8 +60,8 @@ export default function ContactPlaceholder() {
         <p className="hero-eyebrow">Contact</p>
         <div className="contact-layout mt-5">
           <div>
-            <h2 id="contact-title" className="section-title">Let's start a useful conversation.</h2>
-            <p className="section-lede mt-5">Have a thoughtful ML problem, a product idea, or an opportunity to build something useful? Send a note and I will get back to you.</p>
+            <h2 id="contact-title" className="section-title">Let’s work together.</h2>
+            <p className="section-lede mt-5">If you’re building an AI product or hiring for an AI or ML engineering role, I’d like to hear from you.</p>
             <div className="contact-links mt-8">
               <a href="mailto:parshavkhoche16@gmail.com"><Mail size={17} aria-hidden="true" /> parshavkhoche16@gmail.com</a>
               <a href="https://github.com/parshav42" rel="noreferrer" target="_blank"><Github size={17} aria-hidden="true" /> GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>

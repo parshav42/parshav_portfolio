@@ -1,74 +1,97 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import Wordmark from './Wordmark'
 
 const navItems = [
+  { label: 'Work', href: '#projects' },
+  { label: 'Experience', href: '#journey' },
   { label: 'About', href: '#about' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Contact', href: '#contact' },
 ]
+
+const contactItem = { label: 'Contact', href: '#contact' }
+const mobileNavItems = [...navItems, contactItem]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const menuToggleRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
   const closeMenu = () => setIsOpen(false)
 
+  const handleKeyDown = (event) => {
+    if (isOpen && event.key === 'Escape') {
+      closeMenu()
+      menuToggleRef.current?.focus()
+    }
+  }
+
   useEffect(() => {
     const updateActiveSection = () => {
-      const current = navItems.find(({ href }) => {
-        const section = document.querySelector(href)
-        return section && section.getBoundingClientRect().top <= 140 && section.getBoundingClientRect().bottom > 140
+      const current = mobileNavItems.find(({ href }) => {
+        const bounds = document.querySelector(href)?.getBoundingClientRect()
+        return bounds && bounds.top <= 140 && bounds.bottom > 140
       })
       setActiveSection(current?.href ?? '')
     }
+
     window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
     updateActiveSection()
-    return () => window.removeEventListener('scroll', updateActiveSection)
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between rounded-2xl border border-stone-200/80 bg-white/70 px-4 py-2.5 shadow-nav backdrop-blur-md sm:px-5">
-        <a href="#top" aria-label="Parshav home" onClick={closeMenu}>
+    <header className="site-header" onKeyDown={handleKeyDown}>
+      <nav className="portfolio-container site-nav" aria-label="Main navigation">
+        <a className="site-brand" href="#top" aria-label="Parshav home" onClick={closeMenu}>
           <Wordmark />
         </a>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="site-nav-links">
           {navItems.map((item) => (
-            <a className={`nav-link ${activeSection === item.href ? 'active' : ''}`} href={item.href} key={item.href}>
+            <a className={`nav-link ${activeSection === item.href ? 'active' : ''}`} href={item.href} key={item.href} aria-current={activeSection === item.href ? 'location' : undefined}>
               {item.label}
             </a>
           ))}
         </div>
 
+        <a href={contactItem.href} className="site-contact-link" aria-current={activeSection === contactItem.href ? 'location' : undefined}>
+          Get in touch <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+
         <button
-          className="grid h-10 w-10 place-items-center rounded-lg text-ink transition hover:bg-saffron-soft hover:text-saffron md:hidden"
+          ref={menuToggleRef}
+          className="site-menu-toggle"
           type="button"
           aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((open) => !open)}
         >
-          {isOpen ? <X size={19} /> : <Menu size={20} />}
+          {isOpen ? <X size={21} /> : <Menu size={22} />}
         </button>
       </nav>
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.nav
+            aria-label="Mobile navigation"
             initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="mx-auto mt-2 max-w-6xl rounded-2xl border border-line bg-white/80 p-3 shadow-panel backdrop-blur-md md:hidden"
+            className="site-mobile-nav"
           >
-            {navItems.map((item) => (
-              <a className="mobile-nav-link" href={item.href} key={item.href} onClick={closeMenu}>
+            {mobileNavItems.map((item) => (
+              <a className="mobile-nav-link" href={item.href} key={item.href} onClick={closeMenu} aria-current={activeSection === item.href ? 'location' : undefined}>
                 {item.label}
               </a>
             ))}
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

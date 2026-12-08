@@ -14,14 +14,13 @@ export default function JourneyPlaceholder({ onOpenEmbed }) {
   return (
     <section id="journey" className="portfolio-section" aria-labelledby="journey-title">
       <motion.div
-        className="mx-auto max-w-6xl px-6 sm:px-10"
+        className="portfolio-container"
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.5 }}
       >
-        <p className="hero-eyebrow">Engineering journey</p>
-        <h2 id="journey-title" className="section-title mt-4">The thinking behind the systems.</h2>
+        <h2 id="journey-title" className="section-title">Experience & education</h2>
         <div className="journey-timeline mt-12">
           {milestones.map(([year, title, place, description, details], index) => (
             <motion.article
