@@ -120,6 +120,7 @@
 }
 
 .hero-shell {
+  position: relative;
   isolation: isolate;
   overflow: hidden;
 }
@@ -152,37 +153,14 @@
   padding-block: 74px 82px;
 }
 
-.hero-identity {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--color-ink-soft);
-  font-size: 0.92rem;
-  font-weight: 650;
-}
-
-.hero-identity img {
-  flex: none;
-  width: 38px;
-  height: 38px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #c6ccbe;
-  object-fit: cover;
-  object-position: center 36%;
-}
-
 .hero-copy h1 {
   margin-top: 22px;
+  color: var(--portfolio-accent);
   font-size: clamp(4.6rem, 8.2vw, 7.45rem);
   font-family: var(--portfolio-serif);
   font-weight: 400;
-  letter-spacing: -0.079em;
+  letter-spacing: 3px;
   line-height: 0.92;
-}
-
-.hero-copy h1 span {
-  color: var(--portfolio-accent);
 }
 
 .hero-intro {
@@ -243,12 +221,19 @@
   color: #f3f6ee;
 }
 
-.workspace-tabs {
+.workspace-toolbar {
   display: flex;
+  align-items: end;
+  justify-content: space-between;
   gap: 4px;
   padding: 9px 11px 0;
   border-bottom: 1px solid #d9eadd27;
   background: #112920;
+}
+
+.workspace-tabs {
+  display: flex;
+  gap: 4px;
 }
 
 .workspace-tabs button {
@@ -273,7 +258,37 @@
   border-top-color: #d7c580;
 }
 
-.agent-console :is([role='tab'], [role='tabpanel'], a, .agent-step):focus-visible {
+.workspace-rotation {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 7px 7px 0 0;
+  color: #bfd1c8;
+  cursor: pointer;
+}
+
+.workspace-rotation:hover {
+  background: #244438;
+  color: #f2f7ee;
+}
+
+.workspace-panels {
+  display: grid;
+}
+
+.workspace-panels > div {
+  display: grid;
+  min-width: 0;
+  grid-area: 1 / 1;
+}
+
+.workspace-panels > [inert] {
+  visibility: hidden;
+}
+
+.agent-console :is(button, [role='tabpanel'], a):focus-visible {
   outline-color: #b2e1c3;
   outline-offset: -3px;
 }
@@ -594,7 +609,6 @@
 .portfolio-site .journey-card {
   max-width: none;
   background: #fff;
-  cursor: pointer;
 }
 
 .portfolio-site .about-panel,

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ChevronDown } from 'lucide-react'
 import { cgpa, internshipPeriod } from '../../data/profile'
 
 export default function JourneyPlaceholder({ onOpenEmbed }) {
@@ -37,26 +38,26 @@ export default function JourneyPlaceholder({ onOpenEmbed }) {
               <motion.div
                 layout
                 className="journey-card"
-                tabIndex="0"
-                role="button"
-                aria-expanded={expandedIndex === index}
-                onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault()
-                    setExpandedIndex(expandedIndex === index ? null : index)
-                  }
-                }}
               >
                 <span className={`journey-state journey-state-${index === 2 ? 'project' : 'completed'}`}>
                   {index === 2 ? 'Project' : 'Completed'}
                 </span>
-                <h3>{title}</h3>
+                <h3>
+                  <button
+                    type="button"
+                    className="journey-toggle"
+                    aria-expanded={expandedIndex === index}
+                    onClick={() => setExpandedIndex((current) => current === index ? null : index)}
+                  >
+                    {title}
+                    <ChevronDown size={17} aria-hidden="true" />
+                  </button>
+                </h3>
                 <p className="journey-place">{place}</p>
                 {index === 0 && <p className="mt-2 text-xs font-medium text-ink-soft">{internshipPeriod}</p>}
                 <p className="journey-description">{description}</p>
                 {index === 0 && (
-                  <div className="journey-projects" onClick={(event) => event.stopPropagation()}>
+                  <div className="journey-projects">
                     <p className="journey-projects-label">Personal Projects</p>
                     <button type="button" className="journey-project-button" onClick={() => onOpenEmbed?.({
                       id: 'sugarcane-disease-detection',

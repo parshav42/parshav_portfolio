@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowDown, ArrowDownToLine, Braces, Check, Database, FileCode2, GitBranch, MessageSquareText, ScanText } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowDown, ArrowDownToLine, Braces, Check, Database, FileCode2, GitBranch, MessageSquareText, Pause, Play, ScanText } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { handleDownloadResume } from '../utils/emailActions'
 
@@ -25,9 +25,10 @@ const workflow = [
 ]
 
 const workspaceTabs = [
-  { id: 'interview', label: 'interview.py', icon: FileCode2 },
-  { id: 'workflow', label: 'RAG workflow', icon: GitBranch },
+  { id: 'interview', label: 'InterviewAI', icon: FileCode2 },
+  { id: 'workflow', label: 'RAG Workflow', icon: GitBranch },
 ]
+const workspaceRotationMs = 6000
 
 function InterviewCode() {
   return (
@@ -79,7 +80,19 @@ function AgentWorkflow() {
 
 function Workspace() {
   const [activeTab, setActiveTab] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
   const shouldReduceMotion = useReducedMotion()
+  const PauseIcon = isPaused ? Play : Pause
+
+  useEffect(() => {
+    if (shouldReduceMotion || isPaused || isHovered || hasFocus) return
+    const interval = window.setInterval(() => {
+      setActiveTab((current) => (current + 1) % workspaceTabs.length)
+    }, workspaceRotationMs)
+    return () => window.clearInterval(interval)
+  }, [shouldReduceMotion, isPaused, isHovered, hasFocus])
 
   const handleTabKeyDown = (event) => {
     const tabCount = workspaceTabs.length
@@ -99,29 +112,51 @@ function Workspace() {
   return (
     <motion.div
       className="agent-console"
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setIsHovered(true)
+      }}
+      onPointerLeave={() => setIsHovered(false)}
+      onFocus={() => setHasFocus(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false)
+      }}
       initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.16, ease: 'easeOut' }}
     >
-      <div className="workspace-tabs" role="tablist" aria-label="Engineering examples" onKeyDown={handleTabKeyDown}>
-        {workspaceTabs.map(({ id, label, icon: Icon }, index) => (
+      <div className="workspace-toolbar">
+        <div className="workspace-tabs" role="tablist" aria-label="Engineering examples" onKeyDown={handleTabKeyDown}>
+          {workspaceTabs.map(({ id, label, icon: Icon }, index) => (
+            <button
+              key={id}
+              id={`workspace-${id}-tab`}
+              type="button"
+              role="tab"
+              aria-controls={`workspace-${id}-panel`}
+              aria-selected={activeTab === index}
+              tabIndex={activeTab === index ? 0 : -1}
+              onClick={() => setActiveTab(index)}
+            >
+              <Icon size={15} aria-hidden="true" />
+              {label}
+            </button>
+          ))}
+        </div>
+        {!shouldReduceMotion && (
           <button
-            key={id}
-            id={`workspace-${id}-tab`}
             type="button"
-            role="tab"
-            aria-controls={`workspace-${id}-panel`}
-            aria-selected={activeTab === index}
-            tabIndex={activeTab === index ? 0 : -1}
-            onClick={() => setActiveTab(index)}
+            className="workspace-rotation"
+            aria-label={isPaused ? 'Resume automatic tab switching' : 'Pause automatic tab switching'}
+            onClick={() => setIsPaused((paused) => !paused)}
           >
-            <Icon size={15} aria-hidden="true" />
-            {label}
+            <PauseIcon size={16} aria-hidden="true" />
           </button>
-        ))}
+        )}
       </div>
-      <div hidden={activeTab !== 0}><InterviewCode /></div>
-      <div hidden={activeTab !== 1}><AgentWorkflow /></div>
+      <div className="workspace-panels">
+        <div inert={activeTab !== 0}><InterviewCode /></div>
+        <div inert={activeTab !== 1}><AgentWorkflow /></div>
+      </div>
     </motion.div>
   )
 }
@@ -139,14 +174,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          {/* <p className="hero-identity">
-            <img src="/parshav-avatar.webp" alt="" width="38" height="38" />
-            <span>Machine learning &amp; AI</span>
-          </p> */}
-          <h1 id="hero-name">
-            <span style={{ letterSpacing: '3px' }}>Parshav</span><br />
-             <span style={{ letterSpacing: '3px' }}>Khoche</span><br />
-          </h1>
+          <h1 id="hero-name">Parshav<br />Khoche</h1>
           <p className="hero-intro">I build retrieval-powered AI agents and machine learning systems for real-world workflows.</p>
           <div className="hero-actions">
             <a href="#projects" className="cta-button">
