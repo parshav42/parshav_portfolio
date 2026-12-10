@@ -139,10 +139,10 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <p className="hero-identity">
+          {/* <p className="hero-identity">
             <img src="/parshav-avatar.webp" alt="" width="38" height="38" />
             <span>Machine learning &amp; AI</span>
-          </p>
+          </p> */}
           <h1 id="hero-name">
             <span style={{ letterSpacing: '3px' }}>Parshav</span><br />
              <span style={{ letterSpacing: '3px' }}>Khoche</span><br />
