@@ -144,8 +144,8 @@ export default function Hero() {
             <span>Machine learning &amp; AI</span>
           </p>
           <h1 id="hero-name">
-            <span style={{ letterSpacing: '5px' }}>Parshav</span><br />
-            <span>Khoche</span>
+            <span style={{ letterSpacing: '3px' }}>Parshav</span><br />
+             <span style={{ letterSpacing: '3px' }}>Khoche</span><br />
           </h1>
           <p className="hero-intro">I build retrieval-powered AI agents and machine learning systems for real-world workflows.</p>
           <div className="hero-actions">
